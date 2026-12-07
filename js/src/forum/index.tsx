@@ -2,8 +2,6 @@ import { extend, override } from 'flarum/common/extend';
 import app from 'flarum/forum/app';
 import LogInButtons from 'flarum/forum/components/LogInButtons';
 import LogInButton from 'flarum/forum/components/LogInButton';
-import HeaderSecondary from 'flarum/forum/components/HeaderSecondary';
-import SettingsPage from "flarum/forum/components/SettingsPage";
 import ItemList from 'flarum/common/utils/ItemList';
 
 app.initializers.add('fof-passport', (app) => {
@@ -16,7 +14,7 @@ app.initializers.add('fof-passport', (app) => {
           icon: app.forum.attribute('loginIcon'),
           path: '/auth/passport',
         },
-        app.forum.attribute('loginTitle')
+        app.forum.attribute('loginTitle') ?? "Login"
       )
     );
   });
@@ -68,12 +66,13 @@ app.initializers.add('fof-passport', (app) => {
 
     // Replace sign up button
     if (app.forum.attribute("allowSignUp")) {
-      items.replace(
+      items.remove("signUp");
+      items.add(
         "signUp",
         LogInButton.component(
           {
             className: "Button Button--link",
-            icon: app.forum.attribute('fof-passport.loginIcon'),
+            icon: app.forum.attribute('fof-passport.button_icon'),
             path: "/auth/passport",
           },
           app.translator.trans("core.forum.header.sign_up_link")
@@ -81,7 +80,8 @@ app.initializers.add('fof-passport', (app) => {
       );
     }
 
-    items.replace(
+    items.remove("logIn");
+    items.add(
       "logIn",
       LogInButton.component(
         {
@@ -97,7 +97,8 @@ app.initializers.add('fof-passport', (app) => {
   extend('flarum/forum/components/SettingsPage', "accountItems", function (items) {
     // Replace button
     if (app.forum.attribute("changePasswordLink")) {
-      items.replace(
+      items.remove("changePassword");
+      items.add(
         "changePassword",
         <a
           href={app.forum.attribute("changePasswordLink")}
