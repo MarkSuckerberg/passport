@@ -36,7 +36,7 @@ return [
         ->get('/reset/{token}', 'resetPassword.disabled', Api\ApiRouteDisabledController::class),
 
     (new Extend\Settings())
-        ->default('fof-passport.button_title', 'Login')->serializeToForum('fof-passport.button_titlee', 'fof-passport.loginTitle')
+        ->default('fof-passport.button_title', 'Login')->serializeToForum('fof-passport.button_title', 'fof-passport.loginTitle')
         ->default('fof-passport.button_icon', 'far fa-id-card')->serializeToForum('fof-passport.button_icon', 'fof-passport.loginIcon')
         ->default('v17development-third-party-login-only.forgotPasswordLink', 'http://example.com/forgot')->serializeToForum('forgotPasswordLink', 'v17development-third-party-login-only.forgotPasswordLink', null)
         ->default('v17development-third-party-login-only.replaceLoginWithFoFPassport', false)->serializeToForum('replaceLoginWithFoFPassport', 'v17development-third-party-login-only.replaceLoginWithFoFPassport', 'boolVal')
