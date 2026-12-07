@@ -2,8 +2,6 @@ import { extend, override } from 'flarum/common/extend';
 import app from 'flarum/forum/app';
 import LogInButtons from 'flarum/forum/components/LogInButtons';
 import LogInButton from 'flarum/forum/components/LogInButton';
-import LogInModal from 'flarum/forum/components/LogInModal';
-import SignUpModal from 'flarum/forum/components/SignUpModal';
 import HeaderSecondary from 'flarum/forum/components/HeaderSecondary';
 import SettingsPage from "flarum/forum/components/SettingsPage";
 import ItemList from 'flarum/common/utils/ItemList';
@@ -23,16 +21,13 @@ app.initializers.add('fof-passport', (app) => {
     );
   });
 
-  // Hide login form
-  extend(LogInModal.prototype, "fields", function (items) {
-    items.remove("identification");
-    items.remove("password");
-    items.remove("remember");
-    items.remove("submit");
+  // LogInModal, SignUpModal and SettingsPage are lazy loaded in 2.x, so they are extended by module path.
+  extend('flarum/forum/components/LogInModal', 'fields', function (this: any, items: ItemList<Mithril.Children>) {
+    ['identification', 'password', 'remember', 'submit'].forEach((key) => items.remove(key));
   });
 
   // Hide sign up form
-  extend(SignUpModal.prototype, "fields", function (items) {
+  extend('flarum/forum/components/SignUpModal', "fields", function (items) {
     // Add welcome message
     if (this.attrs.token && app.forum.attribute("signUpWelcomeText")) {
       items.add(
@@ -55,7 +50,7 @@ app.initializers.add('fof-passport', (app) => {
   });
 
   // Replace login footer
-  override(LogInModal.prototype, "footer", function () {
+  override('flarum/forum/components/LogInModal', "footer", function () {
     if (app.forum.attribute("forgotPasswordLink") === "") return null;
 
     return (
@@ -68,7 +63,7 @@ app.initializers.add('fof-passport', (app) => {
   });
 
   // Replace sign up button
-  extend(HeaderSecondary.prototype, "items", function (items) {
+  extend('flarum/forum/components/HeaderSecondary', "items", function (items) {
     if (app.forum.attribute("replaceLoginWithFoFPassport") == false) return;
 
     // Replace sign up button
@@ -99,7 +94,7 @@ app.initializers.add('fof-passport', (app) => {
   });
 
   // Remove 'Password' button
-  extend(SettingsPage.prototype, "accountItems", function (items) {
+  extend('flarum/forum/components/SettingsPage', "accountItems", function (items) {
     // Replace button
     if (app.forum.attribute("changePasswordLink")) {
       items.replace(
