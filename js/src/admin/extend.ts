@@ -49,5 +49,28 @@ export default [
       setting: 'fof-passport.button_icon',
       type: 'text',
       placeholder: 'far fa-id-card',
+    }))
+    .setting(() => ({
+      label: "Replace Sign In and Sign Up button",
+      setting:
+        "v17development-third-party-login-only.replaceLoginWithFoFPassport",
+      type: "switch",
+    }))
+    .setting(() => ({
+      label: "Allow user to change their email",
+      setting: "v17development-third-party-login-only.allowChangeMail",
+      type: "switch",
+    }))
+    .setting(() => ({
+      label: "Change password link",
+      setting: "v17development-third-party-login-only.changePasswordLink",
+      type: "text",
+      placeholder: "https://example.com/account",
+    }))
+    .setting(() => ({
+      label: "New account welcome text",
+      setting: "v17development-third-party-login-only.signUpWelcomeText",
+      type: "text",
+      placeholder: "",
     })),
 ];
