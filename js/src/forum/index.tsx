@@ -1,12 +1,28 @@
 import { extend, override } from 'flarum/common/extend';
 import app from 'flarum/forum/app';
+import LogInButtons from 'flarum/forum/components/LogInButtons';
 import LogInButton from 'flarum/forum/components/LogInButton';
 import LogInModal from 'flarum/forum/components/LogInModal';
 import SignUpModal from 'flarum/forum/components/SignUpModal';
 import HeaderSecondary from 'flarum/forum/components/HeaderSecondary';
 import SettingsPage from "flarum/forum/components/SettingsPage";
+import ItemList from 'flarum/common/utils/ItemList';
 
 app.initializers.add('fof-passport', (app) => {
+  extend(LogInButtons.prototype, 'items', function (items: ItemList<LogInButton>) {
+    items.add(
+      'fof-passport',
+      LogInButton.component(
+        {
+          className: 'Button LogInButton--passport',
+          icon: app.forum.attribute('fof-passport.loginIcon'),
+          path: '/auth/passport',
+        },
+        app.forum.attribute('fof-passport.loginTitle')
+      )
+    );
+  });
+
   // Hide login form
   extend(LogInModal.prototype, "fields", function (items) {
     items.remove("identification");

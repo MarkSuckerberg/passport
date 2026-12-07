@@ -39,8 +39,8 @@ return [
         ->default('fof-passport.loginTitle', 'Login')->serializeToForum('fof-passport.loginTitle', 'fof-passport.loginTitle')
         ->default('fof-passport.loginIcon', 'far fa-id-card')->serializeToForum('fof-passport.loginIcon', 'fof-passport.loginIcon')
         ->serializeToForum('forgotPasswordLink', 'v17development-third-party-login-only.forgotPasswordLink', null)
-        ->serializeToForum('replaceLoginWithFoFPassport', 'v17development-third-party-login-only.replaceLoginWithFoFPassport', null)
+        ->serializeToForum('replaceLoginWithFoFPassport', 'v17development-third-party-login-only.replaceLoginWithFoFPassport', 'boolVal')
         ->serializeToForum('changePasswordLink', 'v17development-third-party-login-only.changePasswordLink', null)
-        ->serializeToForum('allowChangeMail', 'v17development-third-party-login-only.allowChangeMail', null)
+        ->serializeToForum('allowChangeMail', 'v17development-third-party-login-only.allowChangeMail', 'boolVal')
         ->serializeToForum('signUpWelcomeText', 'v17development-third-party-login-only.signUpWelcomeText', null)
 ];

@@ -62,6 +62,12 @@ export default [
       type: "switch",
     }))
     .setting(() => ({
+      label: "Forgot password link",
+      setting: "v17development-third-party-login-only.forgotPasswordLink",
+      type: "text",
+      placeholder: "https://example.com/account",
+    }))
+    .setting(() => ({
       label: "Change password link",
       setting: "v17development-third-party-login-only.changePasswordLink",
       type: "text",
