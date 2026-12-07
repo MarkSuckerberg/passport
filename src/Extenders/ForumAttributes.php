@@ -11,7 +11,6 @@
 
 namespace FoF\Passport\Extenders;
 
-use Flarum\Api\Serializer\ForumSerializer;
 use Flarum\Locale\Translator;
 use Flarum\Settings\SettingsRepositoryInterface;
 
@@ -21,7 +20,7 @@ class ForumAttributes
     {
     }
 
-    public function __invoke(ForumSerializer $serializer): array
+    public function __invoke(): array
     {
         $attributes['fof-passport.loginTitle'] = $this->settings->get('fof-passport.button_title') ?: $this->translator->trans('fof-passport.api.default-login-button-title');
         $attributes['fof-passport.loginIcon'] = $this->settings->get('fof-passport.button_icon') ?: 'far fa-id-card';

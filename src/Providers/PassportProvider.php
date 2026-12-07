@@ -92,9 +92,7 @@ class PassportProvider extends AbstractProvider
      *
      * @return void
      */
-    protected function checkResponse(ResponseInterface $response, $data)
-    {
-    }
+    protected function checkResponse(ResponseInterface $response, $data) {}
 
     /**
      * Generates a resource owner object from a successful resource owner
@@ -103,12 +101,29 @@ class PassportProvider extends AbstractProvider
      * @param array       $response
      * @param AccessToken $token
      *
-     * @return ResourceOwnerInterface
+     * @return ResourceOwner
      */
     protected function createResourceOwner(array $response, AccessToken $token)
     {
         resolve(Dispatcher::class)->dispatch(new ParsingResourceOwner($response));
 
         return new ResourceOwner($response);
+    }
+
+
+    /**
+     * Requests and returns the resource owner of given access token.
+     *
+     * @param  AccessToken $token
+     * @return ResourceOwner
+     * @throws IdentityProviderException
+     * @throws UnexpectedValueException
+     * @throws GuzzleException
+     */
+    public function getResourceOwner(AccessToken $token)
+    {
+        $response = $this->fetchResourceOwnerDetails($token);
+
+        return $this->createResourceOwner($response, $token);
     }
 }

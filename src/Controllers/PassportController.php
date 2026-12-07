@@ -31,7 +31,7 @@ class PassportController implements RequestHandlerInterface
     {
     }
 
-    protected function getProvider($redirectUri)
+    protected function getProvider(string $redirectUri)
     {
         return new PassportProvider([
             'clientId'     => $this->settings->get('fof-passport.app_id'),
