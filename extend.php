@@ -36,11 +36,11 @@ return [
         ->get('/reset/{token}', 'resetPassword.disabled', Api\ApiRouteDisabledController::class),
 
     (new Extend\Settings())
-        ->default('fof-passport.loginTitle', 'Login')->serializeToForum('fof-passport.loginTitle', 'fof-passport.loginTitle')
-        ->default('fof-passport.loginIcon', 'far fa-id-card')->serializeToForum('fof-passport.loginIcon', 'fof-passport.loginIcon')
-        ->serializeToForum('forgotPasswordLink', 'v17development-third-party-login-only.forgotPasswordLink', null)
-        ->serializeToForum('replaceLoginWithFoFPassport', 'v17development-third-party-login-only.replaceLoginWithFoFPassport', 'boolVal')
-        ->serializeToForum('changePasswordLink', 'v17development-third-party-login-only.changePasswordLink', null)
-        ->serializeToForum('allowChangeMail', 'v17development-third-party-login-only.allowChangeMail', 'boolVal')
-        ->serializeToForum('signUpWelcomeText', 'v17development-third-party-login-only.signUpWelcomeText', null)
+        ->default('fof-passport.button_title', 'Login')->serializeToForum('fof-passport.button_titlee', 'fof-passport.loginTitle')
+        ->default('fof-passport.button_icon', 'far fa-id-card')->serializeToForum('fof-passport.button_icon', 'fof-passport.loginIcon')
+        ->default('v17development-third-party-login-only.forgotPasswordLink', 'http://example.com/forgot')->serializeToForum('forgotPasswordLink', 'v17development-third-party-login-only.forgotPasswordLink', null)
+        ->default('v17development-third-party-login-only.replaceLoginWithFoFPassport', false)->serializeToForum('replaceLoginWithFoFPassport', 'v17development-third-party-login-only.replaceLoginWithFoFPassport', 'boolVal')
+        ->default('v17development-third-party-login-only.changePasswordLink', 'http://example.com/account')->serializeToForum('changePasswordLink', 'v17development-third-party-login-only.changePasswordLink', null)
+        ->default('v17development-third-party-login-only.allowChangeMail', false)->serializeToForum('allowChangeMail', 'v17development-third-party-login-only.allowChangeMail', 'boolVal')
+        ->default('v17development-third-party-login-only.signUpWelcomeText', '')->serializeToForum('signUpWelcomeText', 'v17development-third-party-login-only.signUpWelcomeText', null)
 ];

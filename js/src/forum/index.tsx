@@ -13,16 +13,16 @@ app.initializers.add('fof-passport', (app) => {
       LogInButton.component(
         {
           className: 'Button LogInButton--passport',
-          icon: app.forum.attribute('fof-passport.loginIcon'),
+          icon: app.forum.attribute('loginIcon'),
           path: '/auth/passport',
         },
-        app.forum.attribute('fof-passport.loginTitle')
+        app.forum.attribute('loginTitle')
       )
     );
   });
 
   // LogInModal, SignUpModal and SettingsPage are lazy loaded in 2.x, so they are extended by module path.
-  extend('flarum/forum/components/LogInModal', 'fields', function (this: any, items: ItemList<Mithril.Children>) {
+  extend('flarum/forum/components/LogInModal', 'fields', function (this: any, items) {
     ['identification', 'password', 'remember', 'submit'].forEach((key) => items.remove(key));
   });
 
