@@ -5,7 +5,7 @@ import LogInButton from 'flarum/forum/components/LogInButton';
 import ItemList from 'flarum/common/utils/ItemList';
 
 app.initializers.add('fof-passport', () => {
-  extend(LogInButtons.prototype, 'items', function (items: ItemList) {
+  extend(LogInButtons.prototype, 'items', function (items: ItemList<LogInButton>) {
     items.add(
       'fof-passport',
       LogInButton.component(
