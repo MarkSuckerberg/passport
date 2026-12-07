@@ -21,9 +21,7 @@ class ResourceOwner implements ResourceOwnerInterface
 
     public static $fields = [];
 
-    public function __construct(private array $response = [])
-    {
-    }
+    public function __construct(private array $response = []) {}
 
     /**
      * Returns the identifier of the authorized resource owner.
@@ -34,7 +32,7 @@ class ResourceOwner implements ResourceOwnerInterface
     {
         return $this->getValueByKey(
             $this->response,
-            Arr::get(static::$fields, 'id', 'id')
+            Arr::get(static::$fields, 'sub', 'sub')
         );
     }
 
