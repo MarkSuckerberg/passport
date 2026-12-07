@@ -65,7 +65,7 @@ app.initializers.add('fof-passport', (app) => {
     if (app.forum.attribute("replaceLoginWithFoFPassport") == false) return;
 
     // Replace sign up button
-    if (app.forum.attribute("allowSignUp")) {
+    if (app.forum.attribute("allowSignUp") && items.has("signUp")) {
       items.remove("signUp");
       items.add(
         "signUp",
@@ -78,6 +78,10 @@ app.initializers.add('fof-passport', (app) => {
           app.translator.trans("core.forum.header.sign_up_link")
         )
       );
+    }
+
+    if (!items.has("logIn")) {
+        return;
     }
 
     items.remove("logIn");
